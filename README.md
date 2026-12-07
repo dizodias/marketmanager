@@ -1,58 +1,60 @@
 # MarketManager
 
-[![English](https://img.shields.io/badge/README-English-blue)](README.en.md)
+[![CI](https://github.com/dizodias/marketmanager/actions/workflows/ci.yml/badge.svg)](https://github.com/dizodias/marketmanager/actions/workflows/ci.yml)
 
-Sistema full stack para **gestão de estoque de supermercados**: cadastro de produtos, categorias, tipos, movimentações de estoque, painel administrativo e **monitor em tempo real** da API e do inventário.
+[🇧🇷 Leia em português](README.pt-BR.md)
 
-## Visão geral
+Full-stack **supermarket inventory management**: product catalog, categories, product types, stock movements, admin area, and a **real-time monitor** for API traffic and inventory events.
 
-| Camada | Tecnologia | Pasta |
-|--------|------------|--------|
+## Overview
+
+| Layer | Stack | Location |
+|-------|--------|----------|
 | Backend | Spring Boot 4, Java 17, JPA, MySQL, JWT, WebSocket | `src/main/java/com/marketmanager/api` |
 | Frontend | React 19, Vite, Axios, i18n (PT/EN/ES) | `react-dashboard/` |
 
-### Funcionalidades principais
+### Main features
 
-- Autenticação JWT (admin e usuários)
-- CRUD de produtos, categorias e tipos de produto
-- Movimentações de estoque (entrada, saída, ajuste, etc.)
-- Histórico de alterações por produto
-- Dashboard com feed HTTP e eventos de estoque via STOMP
-- Modo simples/técnico no monitor
-- Tema claro/escuro e sugestão automática de SKU no cadastro
+- JWT authentication (admin and standard users)
+- CRUD for products, categories, and product types
+- Stock movements (receipt, sale, adjustment, etc.)
+- Per-product change history
+- Dashboard with HTTP feed and inventory events over STOMP
+- Simple/technical monitor modes
+- Light/dark theme and automatic SKU suggestions
 
-### Arquitetura do backend
+### Backend architecture
 
-Fluxo: **Controller → Service → Repository → MySQL**
+Request flow: **Controller → Service → Repository → MySQL**
 
-- **DTO** + Bean Validation (`@Valid`) na entrada
-- **GlobalExceptionHandler** para erros padronizados (404, 409, 422, 400)
-- Seeds iniciais (admin, categorias e tipos) via `DataSeeder`
+- **DTOs** + Bean Validation (`@Valid`) on input
+- **GlobalExceptionHandler** for consistent API errors
+- Initial data seed via `DataSeeder`
 
-## Pré-requisitos
+## Prerequisites
 
 - Java 17 (JDK)
-- Node.js 18+ e npm
-- MySQL 8 em execução local
-- Maven Wrapper incluído (`mvnw` / `mvnw.cmd`)
+- Node.js 18+ and npm
+- MySQL 8 running locally
+- Maven Wrapper included (`mvnw` / `mvnw.cmd`)
 
-## Configuração do banco
+## Database setup
 
-1. Inicie o MySQL.
-2. Ajuste credenciais em `src/main/resources/application.properties` se necessário:
+1. Start MySQL.
+2. Update `src/main/resources/application.properties` if needed:
 
 ```properties
 spring.datasource.username=root
 spring.datasource.password=admin
 ```
 
-3. O banco `marketmanager_db` é criado automaticamente na primeira execução.
+3. Database `marketmanager_db` is created on first run.
 
-## Como rodar localmente
+## Run locally
 
-### 1. Backend (porta 8080)
+### 1. Backend (port 8080)
 
-Na **raiz deste repositório**:
+From the **repository root**:
 
 **Windows (PowerShell):**
 
@@ -68,9 +70,9 @@ Na **raiz deste repositório**:
 
 API: `http://localhost:8080`
 
-### 2. Frontend (porta 5173)
+### 2. Frontend (port 5173)
 
-Em outro terminal:
+In a second terminal:
 
 ```bash
 cd react-dashboard
@@ -78,37 +80,33 @@ npm install
 npm run dev
 ```
 
-Acesse: **http://localhost:5173**
+Open: **http://localhost:5173**
 
-O Vite faz proxy de `/api` e `/ws` para o backend.
+### 3. Default login
 
-### 3. Login padrão
-
-| Campo | Valor |
+| Field | Value |
 |-------|--------|
-| E-mail | `admin@marketmanager.com` |
-| Senha | `admin` |
+| Email | `admin@marketmanager.com` |
+| Password | `admin` |
 
-## Comandos úteis
-
-```powershell
-.\mvnw.cmd test
-```
+## Useful commands
 
 ```bash
-cd react-dashboard
-npm run build
-npm run lint
+./mvnw test                                   # API tests
+cd react-dashboard && npm run lint && npm test && npm run build
 ```
 
-## Estrutura do repositório
+CI (GitHub Actions) runs the API build and tests, plus the dashboard lint, unit tests (SKU suggestion, catalog labels, monitor tones) and production build on every push.
+
+On Windows use `.\mvnw.cmd` instead of `./mvnw`.
+
+## Repository layout
 
 ```
 .
 ├── src/main/java/com/marketmanager/api/
 ├── src/main/resources/application.properties
 ├── react-dashboard/
-├── docs/
 ├── pom.xml
 └── mvnw / mvnw.cmd
 ```
